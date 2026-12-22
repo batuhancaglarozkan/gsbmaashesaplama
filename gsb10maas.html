@@ -665,7 +665,7 @@ body:has(.login-shell){padding:0;background:linear-gradient(145deg,#e8f0eb 0%,#f
         <div class="digital-brand-subtitle">GSB MAAŞ VE TEDİYE HESAPLAMA SİSTEMİ</div>
         
       </div>
-      <div class="digital-header-meta"><span>10 NOLU İŞKOLU</span><span class="version-badge">v2.1 · 21 Kasım 2026</span></div>
+      <div class="digital-header-meta"><span>10 NOLU İŞKOLU</span><span class="version-badge">v2.2 · 23 Aralık 2026</span></div>
     </div>
     <div class="header-container">
   <div class="social-bar-wrapper digital-social">
@@ -1041,7 +1041,7 @@ if(donemText.includes("14 Mayıs")) {
   let tediyeNotuText = "";
 
   if(donemText.includes("14 Şubat")) {
-      tediyeNotuText = "(26 Ocak Tediye Mahsubu Uygulanmıştır)";
+      // 14 Şubat 2027 döneminde vergi indirimi satırlarında açıklama gösterilmez.
       if(bYev == 2142.43) { gvIndirim = 660.24; dvIndirim = 39.31; } 
       else { gvIndirim = 711.29; dvIndirim = 42.35; }
   } 
@@ -1065,6 +1065,12 @@ if(donemText.includes("14 Mayıs")) {
           donemText.includes("14 Aralık") || donemText.includes("14 Ocak 2027")) {
       // Ağustos ve yıl sonuna kadar olan tüm aylar
       gvIndirim = 5615.10;
+  }
+
+  // 2027 ve sonraki dönemlerde asgari ücret vergi istisnaları sabit tutarlardır.
+  if (/2027|2028|2029|2030/.test(donemText)) {
+      gvIndirim = 5478.17;
+      dvIndirim = 326.11;
   }
 
   ekle("Gelir Vergisi İndirimi", gvIndirim, tediyeNotuText);
